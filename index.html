@@ -392,8 +392,8 @@
           </a>
         </div>
         <div class="footer-metrics">
-          <div class="fmetric"><div class="fmetric-label">CPU</div><div class="fmetric-value" id="wl-cpu">—</div><div class="fmetric-bar"><span id="wl-cpu-bar"></span></div></div>
-          <div class="fmetric"><div class="fmetric-label">Память</div><div class="fmetric-value" id="wl-mem">—</div><div class="fmetric-bar mem"><span id="wl-mem-bar"></span></div></div>
+          <div class="fmetric"><div class="fmetric-label">CPU</div><div class="fmetric-value" id="wl-cpu">—</div><div class="fmetric-bar"><span id="wl-cpu-bar"></span></div><div class="fmetric-meta" id="wl-cpu-meta">—</div></div>
+          <div class="fmetric"><div class="fmetric-label">Память</div><div class="fmetric-value" id="wl-mem">—</div><div class="fmetric-bar mem"><span id="wl-mem-bar"></span></div><div class="fmetric-meta" id="wl-mem-meta">—</div></div>
           <div class="fmetric"><div class="fmetric-label">Сеть ↓ / ↑</div><div class="fmetric-value" id="wl-net">—</div><div class="fmetric-meta" id="wl-net-meta">—</div></div>
           <div class="fmetric"><div class="fmetric-label">Uptime</div><div class="fmetric-value" id="wl-up">—</div><div class="fmetric-meta" id="wl-up-meta">—</div></div>
         </div>
@@ -411,6 +411,12 @@
         while(v>=1000 && i<u.length-1){ v/=1000; i++; }
         const d=v>=100?0:v>=10?1:2; return v.toFixed(d)+' '+u[i];
       }
+      function fmtBytes(bytes){
+        if (bytes==null||!isFinite(bytes)) return '—';
+        const u=['Б','КБ','МБ','ГБ','ТБ']; let v=Math.max(0,Number(bytes)), i=0;
+        while(v>=1024 && i<u.length-1){ v/=1024; i++; }
+        const d=v>=100?0:v>=10?1:2; return v.toFixed(d)+' '+u[i];
+      }
       function fmtUp(sec){
         if (sec==null||!isFinite(sec)) return '—';
         sec=Math.floor(sec); const d=Math.floor(sec/86400), h=Math.floor((sec%86400)/3600), m=Math.floor((sec%3600)/60);
@@ -422,10 +428,14 @@
         try {
           const r = await fetch(API, {cache:'no-store'}); if(!r.ok) throw new Error('HTTP '+r.status);
           const d = await r.json(); const c=d.current||{};
+          const used = (c.memory_total_bytes!=null && c.memory_available_bytes!=null) ? (c.memory_total_bytes - c.memory_available_bytes) : null;
           set('wl-cpu', fmtPct(c.cpu_percent)); setBar('wl-cpu-bar', c.cpu_percent);
+          set('wl-cpu-meta', (c.load1!=null?('load '+Number(c.load1).toFixed(2)):'load —') + (c.cpu_cores!=null?(' / '+Number(c.cpu_cores).toFixed(0)+' ядер'):''));
           set('wl-mem', fmtPct(c.memory_percent)); setBar('wl-mem-bar', c.memory_percent);
+          set('wl-mem-meta', (used!=null ? (fmtBytes(used)+' / '+fmtBytes(c.memory_total_bytes)) : '—'));
           set('wl-net', '↓ '+fmtBps(c.net_rx_bps)); set('wl-net-meta', '↑ '+fmtBps(c.net_tx_bps));
-          set('wl-up', fmtUp(c.uptime_seconds)); set('wl-up-meta', 'load: '+(c.load1!=null?Number(c.load1).toFixed(2):'—'));
+          set('wl-up', fmtUp(c.uptime_seconds)); set('wl-up-meta', 'load: '+(c.load1!=null?Number(c.load1).toFixed(2):'—') + (c.cpu_cores!=null?(' / '+Number(c.cpu_cores).toFixed(0)+' ядер'):''));
+
           const ts = d.ts ? new Date(d.ts) : new Date();
           set('wl-updated', 'Метрики обновлены: ' + ts.toLocaleTimeString('ru-RU'));
         } catch(e) {
