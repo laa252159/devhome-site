@@ -313,33 +313,6 @@
     border: 0;
   }
 
-  .footer {
-    margin-top: 18px;
-    padding: clamp(20px, 4vw, 30px);
-    border-radius: 22px;
-    background: rgba(8, 8, 24, .38);
-    border: 1px solid rgba(167,139,250,.14);
-    text-align: left;
-  }
-  .footer-head { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:18px; }
-  .footer-kicker { margin:0 0 8px; font-size:10px; letter-spacing:.28em; text-transform:uppercase; color:#c4b5fd; font-weight:700; }
-  .footer-title { margin:0; font-size:clamp(20px,3.6vw,30px); line-height:1.15; color:#f4f2ff; }
-  .footer-sub { margin:10px 0 0; max-width:640px; font-size:13px; line-height:1.7; color:var(--muted); }
-  .footer-link { display:inline-flex; align-items:center; gap:8px; color:#ece9fe; text-decoration:none; font-size:13px; font-weight:700; padding:10px 14px; border-radius:12px; border:1px solid rgba(196,181,253,.20); background:rgba(255,255,255,.04); white-space:nowrap; }
-  .footer-link:hover { background:rgba(167,139,250,.12); }
-  .footer-link svg { width:16px; height:16px; }
-  .footer-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
-  .fmetric { padding:14px 14px 12px; border-radius:16px; background:rgba(255,255,255,.035); border:1px solid rgba(167,139,250,.12); min-width:0; }
-  .fmetric-label { font-size:11px; color:rgba(199,205,247,.58); text-transform:uppercase; letter-spacing:.1em; font-weight:700; }
-  .fmetric-value { margin-top:8px; font-size:clamp(20px,3vw,28px); font-weight:800; color:#f6f4ff; font-variant-numeric:tabular-nums; line-height:1.1; }
-  .fmetric-meta { margin-top:8px; font-size:12px; color:var(--muted); min-height:1.2em; }
-  .fmetric-bar { margin-top:10px; height:5px; border-radius:999px; background:rgba(255,255,255,.08); overflow:hidden; }
-  .fmetric-bar > span { display:block; height:100%; width:0%; border-radius:999px; background:linear-gradient(90deg,#a78bfa,#67e8f9); transition:width .5s ease; }
-  .fmetric-bar.mem > span { background:linear-gradient(90deg,#34d399,#67e8f9); }
-  .footer-note { margin-top:14px; font-size:12px; color:rgba(199,205,247,.52); }
-
-  @media (max-width: 900px) { .footer-metrics { grid-template-columns: repeat(2, minmax(0,1fr)); } }
-  @media (max-width: 560px) { .footer-metrics { grid-template-columns: 1fr; } }
   @media (max-width: 480px) {
     .card { border-radius: 20px; }
     .visual { height: 220px; }
@@ -412,71 +385,7 @@
           </a>
         </div>
       </section>
-
-      <footer class="footer" aria-label="Нагрузка сервера">
-        <div class="footer-head">
-          <div>
-            <p class="footer-kicker">Сервер</p>
-            <h2 class="footer-title">Нагрузка DEVHOME</h2>
-            <p class="footer-sub">Текущие показатели (обновляются автоматически). Подробная история за час — на отдельной странице.</p>
-          </div>
-          <a class="footer-link" href="https://skworkload.starkuz.ru/" target="_blank" rel="noopener noreferrer">Открыть историю
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
-          </a>
-        </div>
-        <div class="footer-metrics">
-          <div class="fmetric"><div class="fmetric-label">CPU</div><div class="fmetric-value" id="wl-cpu">—</div><div class="fmetric-bar"><span id="wl-cpu-bar"></span></div><div class="fmetric-meta" id="wl-cpu-meta">—</div></div>
-          <div class="fmetric"><div class="fmetric-label">Память</div><div class="fmetric-value" id="wl-mem">—</div><div class="fmetric-bar mem"><span id="wl-mem-bar"></span></div><div class="fmetric-meta" id="wl-mem-meta">—</div></div>
-          <div class="fmetric"><div class="fmetric-label">Сеть ↓ / ↑</div><div class="fmetric-value" id="wl-net">—</div><div class="fmetric-meta" id="wl-net-meta">—</div></div>
-          <div class="fmetric"><div class="fmetric-label">Uptime</div><div class="fmetric-value" id="wl-up">—</div><div class="fmetric-meta" id="wl-up-meta">—</div></div>
-        </div>
-        <div class="footer-note" id="wl-updated">Метрики: подключение…</div>
-      </footer>
     </div>
   </main>
-  <script>
-    (function () {
-      const API = 'https://stat.starkuz.ru/api/metrics';
-      function fmtPct(v){ return (v==null||!isFinite(v)) ? '—' : Number(v).toFixed(1)+'%'; }
-      function fmtBps(bits){
-        if (bits==null||!isFinite(bits)) return '—';
-        const u=['бит/с','Кбит/с','Мбит/с','Гбит/с']; let v=Math.max(0,Number(bits)), i=0;
-        while(v>=1000 && i<u.length-1){ v/=1000; i++; }
-        const d=v>=100?0:v>=10?1:2; return v.toFixed(d)+' '+u[i];
-      }
-      function fmtBytes(bytes){
-        if (bytes==null||!isFinite(bytes)) return '—';
-        const u=['Б','КБ','МБ','ГБ','ТБ']; let v=Math.max(0,Number(bytes)), i=0;
-        while(v>=1024 && i<u.length-1){ v/=1024; i++; }
-        const d=v>=100?0:v>=10?1:2; return v.toFixed(d)+' '+u[i];
-      }
-      function fmtUp(sec){
-        if (sec==null||!isFinite(sec)) return '—';
-        sec=Math.floor(sec); const d=Math.floor(sec/86400), h=Math.floor((sec%86400)/3600), m=Math.floor((sec%3600)/60);
-        if(d>0) return d+'д '+h+'ч'; if(h>0) return h+'ч '+m+'м'; return m+'м';
-      }
-      function set(id, txt){ const el=document.getElementById(id); if(el) el.textContent=txt; }
-      function setBar(id, v){ const el=document.getElementById(id); if(el) el.style.width=Math.max(0,Math.min(100, Number(v)||0))+'%'; }
-      async function load(){
-        try {
-          const r = await fetch(API, {cache:'no-store'}); if(!r.ok) throw new Error('HTTP '+r.status);
-          const d = await r.json(); const c=d.current||{};
-          const used = (c.memory_total_bytes!=null && c.memory_available_bytes!=null) ? (c.memory_total_bytes - c.memory_available_bytes) : null;
-          set('wl-cpu', fmtPct(c.cpu_percent)); setBar('wl-cpu-bar', c.cpu_percent);
-          set('wl-cpu-meta', (c.load1!=null?('load '+Number(c.load1).toFixed(2)):'load —') + (c.cpu_cores!=null?(' / '+Number(c.cpu_cores).toFixed(0)+' ядер'):''));
-          set('wl-mem', fmtPct(c.memory_percent)); setBar('wl-mem-bar', c.memory_percent);
-          set('wl-mem-meta', (used!=null ? (fmtBytes(used)+' / '+fmtBytes(c.memory_total_bytes)) : '—'));
-          set('wl-net', '↓ '+fmtBps(c.net_rx_bps)); set('wl-net-meta', '↑ '+fmtBps(c.net_tx_bps));
-          set('wl-up', fmtUp(c.uptime_seconds)); set('wl-up-meta', 'load: '+(c.load1!=null?Number(c.load1).toFixed(2):'—') + (c.cpu_cores!=null?(' / '+Number(c.cpu_cores).toFixed(0)+' ядер'):''));
-
-          const ts = d.ts ? new Date(d.ts) : new Date();
-          set('wl-updated', 'Метрики обновлены: ' + ts.toLocaleTimeString('ru-RU'));
-        } catch(e) {
-          set('wl-updated', 'Метрики недоступны (stat.starkuz.ru)');
-        }
-      }
-      load(); setInterval(load, 15000);
-    })();
-  </script>
 </body>
 </html>
