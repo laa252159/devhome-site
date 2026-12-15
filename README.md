@@ -5,7 +5,8 @@
 ## Что здесь
 
 - `index.html` — страница DEVHOME: шапка с касаткой, заголовок и блок
-  «Сервисы» со ссылками на публичные сервисы (сейчас — Piper TTS);
+  «Сервисы» со ссылками на публичные сервисы (Piper TTS, Kokoro TTS, TechTrader,
+  skdict, translator);
 - `orca.jpg` — фото касатки (NOAA, Public Domain);
 - `kustomization.yaml` — собирает ConfigMap `site-content` из двух файлов.
 
