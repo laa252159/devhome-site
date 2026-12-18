@@ -620,7 +620,8 @@
     const noHover = window.matchMedia && window.matchMedia("(hover: none)").matches;
     const smallSide = Math.min(window.screen.width || 0, window.screen.height || 0);
     const uaMobile = /Android.+Mobile|iPhone|iPod|IEMobile|Opera Mini/i.test(navigator.userAgent || "");
-    return (uaMobile || (coarse && noHover)) && smallSide > 0 && smallSide <= 932;
+    // Телефоны: маленькая диагональ (короткая сторона экрана) + touch-интерфейс/мобильный UA.
+    return (uaMobile || (coarse && noHover)) && smallSide > 0 && smallSide <= 560;
   }
 
   function setupKeymemoGuard() {
