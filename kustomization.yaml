@@ -7,6 +7,8 @@ configMapGenerator:
     files:
       - index.html
       - orca-forge.jpg
+      - terraria.html
+      - terraria.jpg
       - matrix-server=well-known-server.json
       - matrix-client=well-known-client.json
     options:

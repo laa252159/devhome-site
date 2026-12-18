@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a1a">
+<meta name="description" content="Terraria: что за игра и как подключиться к нашему серверу starkuz.ru.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a1a'/%3E%3Cpath d='M14 34c10-16 26-20 36-12l-6 4 10 2-2-10-4 6C36 14 20 20 12 32z' fill='%23a78bfa' opacity='.9'/%3E%3Ccircle cx='20' cy='30' r='2' fill='%2367e8f9'/%3E%3Cpath d='M8 40h2l2-4 3 8 3-10 3 6h6' stroke='%2367e8f9' stroke-width='2' fill='none' stroke-linecap='round' opacity='.7'/%3E%3C/svg%3E">
+<title>Terraria — STARKUZ</title>
+<style>
+  :root { color-scheme: dark; --ink:#eef0ff; --muted:rgba(199,205,247,.78); --accent:#a78bfa; --stroke:rgba(167,139,250,.18); }
+  * { box-sizing: border-box; }
+  html, body { margin:0; min-height:100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    color: var(--ink); min-height:100vh; padding: max(18px,4vw,44px);
+    background: radial-gradient(1100px 680px at 50% -12%, rgba(139,92,246,.22), transparent 62%),
+      radial-gradient(900px 620px at 8% 112%, rgba(56,189,248,.14), transparent 60%),
+      linear-gradient(160deg, #0a0a1a 0%, #0e1030 48%, #060614 100%);
+  }
+  .wrap { width:min(980px,100%); margin:0 auto; }
+  .card { border-radius:28px; overflow:hidden; background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.022)); border:1px solid rgba(190,180,255,.17); box-shadow:0 34px 90px rgba(0,0,0,.6); }
+  .hero { position:relative; min-height:280px; background:#111; }
+  .hero img { width:100%; height:min(44vw,420px); object-fit:cover; display:block; filter:saturate(1.02) contrast(1.02); }
+  .hero::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(10,10,26,.05),rgba(10,10,26,.35) 55%,rgba(10,10,26,.96)); }
+  .hero-inner { position:absolute; left:0; right:0; bottom:0; padding:28px clamp(20px,4vw,42px); z-index:2; }
+  .kicker { font-size:12px; letter-spacing:.35em; text-transform:uppercase; color:#c4b5fd; font-weight:700; margin-bottom:10px; }
+  h1 { margin:0; font-size:clamp(34px,6vw,62px); letter-spacing:-.02em; }
+  .lead { margin:12px 0 0; max-width:760px; color:var(--muted); font-size:clamp(15px,2.1vw,18px); line-height:1.65; }
+  .content { padding: clamp(22px,4vw,42px); display:grid; gap:24px; }
+  .grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); }
+  .panel { padding:20px; border-radius:18px; border:1px solid var(--stroke); background:rgba(255,255,255,.03); }
+  .panel h2 { margin:0 0 10px; font-size:13px; letter-spacing:.2em; text-transform:uppercase; color:#cfc3ff; }
+  .panel p, .panel li { color:var(--muted); line-height:1.7; font-size:15px; }
+  .panel ul { margin:0; padding-left:18px; display:grid; gap:8px; }
+  .connect { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); }
+  .kv { padding:16px 18px; border-radius:14px; background:rgba(167,139,250,.08); border:1px solid rgba(167,139,250,.16); }
+  .k { font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:#c4b5fd; margin-bottom:6px; font-weight:700; }
+  .v { font-size:20px; font-weight:700; word-break:break-word; }
+  .v small { font-size:14px; color:var(--muted); font-weight:500; }
+  .steps { margin:0; padding-left:20px; color:var(--muted); line-height:1.8; }
+  .steps strong { color:var(--ink); }
+  .note { padding:14px 16px; border-radius:12px; background:rgba(103,232,249,.06); border:1px solid rgba(103,232,249,.14); color:#cfeef8; line-height:1.7; font-size:14px; }
+  .actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .btn { display:inline-flex; align-items:center; gap:8px; padding:12px 16px; border-radius:12px; text-decoration:none; font-weight:700; font-size:14px; }
+  .btn.primary { color:#0a0a1a; background:#c4b5fd; }
+  .btn.ghost { color:var(--ink); border:1px solid var(--stroke); background:rgba(255,255,255,.03); }
+  .footer { color:rgba(199,205,247,.55); font-size:13px; line-height:1.7; }
+  .footer a { color:#c4b5fd; }
+  .topbar { position:absolute; top:14px; left:14px; right:14px; z-index:3; display:flex; justify-content:space-between; gap:12px; }
+  .lang { display:inline-flex; gap:6px; padding:5px; border-radius:12px; background:rgba(10,10,26,.28); border:1px solid rgba(167,139,250,.12); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); }
+  .lang button { border:1px solid transparent; background:transparent; color:#c7cdf7; font:700 11px/1 inherit; letter-spacing:.08em; padding:8px 10px; border-radius:8px; cursor:pointer; }
+  .lang button.active { color:#eef0ff; border-color:rgba(167,139,250,.22); background:rgba(167,139,250,.10); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <main class="card">
+      <div class="hero">
+        <img src="/terraria.jpg" alt="Terraria" id="hero">
+        <div class="topbar">
+          <a class="btn ghost" href="/" id="backLink">← На главную</a>
+          <div class="lang" aria-label="Language">
+            <button type="button" data-lang="ru">RU</button>
+            <button type="button" data-lang="en">EN</button>
+          </div>
+        </div>
+        <div class="hero-inner">
+          <div class="kicker">STARKUZ GAME SERVER</div>
+          <h1>Terraria</h1>
+          <p class="lead" id="lead">2D-песочница про исследование, строительство и сражения. Можно копать, строить дом, находить сокровища и биться с боссами — в одиночку или вместе.</p>
+        </div>
+      </div>
+      <div class="content">
+        <div class="grid">
+          <section class="panel">
+            <h2 id="aboutTitle">Что это</h2>
+            <p id="aboutText">Terraria — приключенческая песочница в пиксельном 2D-мире. Мир генерируется случайно: в нём есть разные биомы, пещеры, подземелья и опасные монстры. По мере игры герой получает лучшее снаряжение и открывает новых NPC.</p>
+          </section>
+          <section class="panel">
+            <h2 id="featuresTitle">Чем заняться</h2>
+            <ul>
+              <li id="f1">Исследовать мир и добывать ресурсы.</li>
+              <li id="f2">Строить дом и обустраивать базу.</li>
+              <li id="f3">Крафтить оружие, инструменты и броню.</li>
+              <li id="f4">Сражаться с монстрами и боссами вместе с друзьями.</li>
+            </ul>
+          </section>
+        </div>
+
+        <section class="panel">
+          <h2 id="connectTitle">Как подключиться</h2>
+          <div class="connect">
+            <div class="kv"><div class="k" id="kAddr">Адрес сервера</div><div class="v">starkuz.ru</div></div>
+            <div class="kv"><div class="k" id="kPort">Порт</div><div class="v">7777 <small>(TCP)</small></div></div>
+            <div class="kv"><div class="k" id="kVer">Версия</div><div class="v">1.4.6.2 <small id="verNote">vanilla</small></div></div>
+            <div class="kv"><div class="k" id="kWorld">Мир</div><div class="v">Starkuz <small id="worldNote">medium / classic</small></div></div>
+          </div>
+          <ol class="steps" style="margin-top:16px">
+            <li id="s1">Запустите Terraria на ПК/ноутбуке (версия клиента должна совпадать с сервером: <strong>1.4.6.2</strong>).</li>
+            <li id="s2">В меню выберите <strong>Мультиплеер</strong> → <strong>Присоединиться по IP</strong> → выберите персонажа.</li>
+            <li id="s3">Введите адрес <strong>starkuz.ru</strong> и порт <strong>7777</strong>.</li>
+            <li id="s4">Если сервер просит пароль — сейчас пароля нет (открытый вход).</li>
+          </ol>
+          <div class="note" style="margin-top:16px" id="note">Важно: нужен полноценный клиент Terraria (Steam/GOG/мобильная/консольная версия совместимой ревизии). Это не браузерная игра. Сервер работает на нашем хосте, мир хранится на RAID-диске.</div>
+        </section>
+
+        <div class="actions">
+          <a class="btn primary" href="https://www.terraria.org/" target="_blank" rel="noopener noreferrer" id="official">Официальный сайт Terraria</a>
+          <a class="btn ghost" href="/" id="backLink2">На главную</a>
+        </div>
+        <div class="footer" id="footer">Краткое описание по материалам <a href="https://ru.wikipedia.org/wiki/Terraria" target="_blank" rel="noopener noreferrer">Википедии</a>. Terraria © Re-Logic.</div>
+      </div>
+    </main>
+  </div>
+<script>
+(() => {
+  "use strict";
+  const I18N = {
+    ru: { htmlLang:"ru", title:"Terraria — STARKUZ", desc:"Terraria: что за игра и как подключиться к нашему серверу starkuz.ru.",
+      heroAlt:"Terraria", back:"← На главную", lead:"2D-песочница про исследование, строительство и сражения. Можно копать, строить дом, находить сокровища и биться с боссами — в одиночку или вместе.",
+      aboutTitle:"Что это", aboutText:"Terraria — приключенческая песочница в пиксельном 2D-мире. Мир генерируется случайно: в нём есть разные биомы, пещеры, подземелья и опасные монстры. По мере игры герой получает лучшее снаряжение и открывает новых NPC.",
+      featuresTitle:"Чем заняться", f1:"Исследовать мир и добывать ресурсы.", f2:"Строить дом и обустраивать базу.", f3:"Крафтить оружие, инструменты и броню.", f4:"Сражаться с монстрами и боссами вместе с друзьями.",
+      connectTitle:"Как подключиться", kAddr:"Адрес сервера", kPort:"Порт", kVer:"Версия", verNote:"vanilla", kWorld:"Мир", worldNote:"medium / classic",
+      s1:"Запустите Terraria на ПК/ноутбуке (версия клиента должна совпадать с сервером: <strong>1.4.6.2</strong>).",
+      s2:"В меню выберите <strong>Мультиплеер</strong> → <strong>Присоединиться по IP</strong> → выберите персонажа.",
+      s3:"Введите адрес <strong>starkuz.ru</strong> и порт <strong>7777</strong>.",
+      s4:"Если сервер просит пароль — сейчас пароля нет (открытый вход).",
+      note:"Важно: нужен полноценный клиент Terraria (Steam/GOG/мобильная/консольная версия совместимой ревизии). Это не браузерная игра. Сервер работает на нашем хосте, мир хранится на RAID-диске.",
+      official:"Официальный сайт Terraria", footer:'Краткое описание по материалам <a href="https://ru.wikipedia.org/wiki/Terraria" target="_blank" rel="noopener noreferrer">Википедии</a>. Terraria © Re-Logic.' },
+    en: { htmlLang:"en", title:"Terraria — STARKUZ", desc:"Terraria: what it is and how to join our starkuz.ru server.",
+      heroAlt:"Terraria", back:"← Back to home", lead:"A 2D sandbox about exploration, building, and combat. Dig, build a home, find treasures, and fight bosses — solo or with friends.",
+      aboutTitle:"What it is", aboutText:"Terraria is an action-adventure sandbox in a pixel-art 2D world. The world is procedurally generated: it has biomes, caves, dungeons, and dangerous monsters. As you play, your character gets better gear and unlocks new NPCs.",
+      featuresTitle:"What to do", f1:"Explore the world and gather resources.", f2:"Build a house and set up a base.", f3:"Craft weapons, tools, and armor.", f4:"Fight monsters and bosses with friends.",
+      connectTitle:"How to join", kAddr:"Server address", kPort:"Port", kVer:"Version", verNote:"vanilla", kWorld:"World", worldNote:"medium / classic",
+      s1:"Launch Terraria on a PC/laptop (your client version must match the server: <strong>1.4.6.2</strong>).",
+      s2:"In the menu choose <strong>Multiplayer</strong> → <strong>Join via IP</strong> → pick a character.",
+      s3:"Enter address <strong>starkuz.ru</strong> and port <strong>7777</strong>.",
+      s4:"If the server asks for a password — there is no password right now (open access).",
+      note:"Important: you need a full Terraria client (Steam/GOG/mobile/console on a compatible revision). This is not a browser game. The server runs on our host; the world is stored on a RAID disk.",
+      official:"Official Terraria website", footer:'Short description based on <a href="https://en.wikipedia.org/wiki/Terraria" target="_blank" rel="noopener noreferrer">Wikipedia</a>. Terraria © Re-Logic.' }
+  };
+  function detectLang(){ const langs = Array.isArray(navigator.languages)?navigator.languages:[navigator.language||""]; for (const l of langs){ if(String(l).toLowerCase().startsWith("ru")) return "ru"; } return "en"; }
+  function readSaved(){ try{ const v=localStorage.getItem("starkuz.lang"); return (v==="ru"||v==="en")?v:""; }catch(e){ return ""; } }
+  function save(v){ try{ localStorage.setItem("starkuz.lang", v); }catch(e){} }
+  function setText(id, html, asHtml){ const el=document.getElementById(id); if(!el) return; if(asHtml) el.innerHTML=html; else el.textContent=html; }
+  function apply(lang){
+    const t = I18N[lang] || I18N.en;
+    document.documentElement.lang = t.htmlLang;
+    document.title = t.title;
+    const meta=document.querySelector('meta[name="description"]'); if(meta) meta.setAttribute("content", t.desc);
+    const hero=document.getElementById("hero"); if(hero) hero.alt=t.heroAlt;
+    setText("backLink", t.back); setText("backLink2", lang==="ru"?"На главную":"Back to home");
+    setText("lead", t.lead); setText("aboutTitle", t.aboutTitle); setText("aboutText", t.aboutText);
+    setText("featuresTitle", t.featuresTitle); setText("f1", t.f1); setText("f2", t.f2); setText("f3", t.f3); setText("f4", t.f4);
+    setText("connectTitle", t.connectTitle); setText("kAddr", t.kAddr); setText("kPort", t.kPort); setText("kVer", t.kVer); setText("verNote", t.verNote); setText("kWorld", t.kWorld); setText("worldNote", t.worldNote);
+    setText("s1", t.s1, true); setText("s2", t.s2, true); setText("s3", t.s3, true); setText("s4", t.s4, true);
+    setText("note", t.note); setText("official", t.official); setText("footer", t.footer, true);
+    document.querySelectorAll(".lang button[data-lang]").forEach((btn)=>{ const active=btn.getAttribute("data-lang")===lang; btn.classList.toggle("active", active); btn.setAttribute("aria-pressed", String(active)); });
+  }
+  const initial = readSaved() || detectLang();
+  apply(initial);
+  document.querySelectorAll(".lang button[data-lang]").forEach((btn)=>{ btn.addEventListener("click", ()=>{ const lang = btn.getAttribute("data-lang")==="ru"?"ru":"en"; save(lang); apply(lang); }); });
+})();
+</script>
+</body>
+</html>
