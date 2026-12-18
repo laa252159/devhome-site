@@ -7,7 +7,6 @@ configMapGenerator:
     files:
       - index.html
       - orca-forge.jpg
-      - whale.jpg
       - matrix-server=well-known-server.json
       - matrix-client=well-known-client.json
     options:
