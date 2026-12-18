@@ -302,6 +302,13 @@
     color: rgba(196, 181, 253, .75);
     font-variant-numeric: tabular-nums;
   }
+  .service-note {
+    font-size: 12px;
+    color: #f0d7a8;
+    line-height: 1.45;
+  }
+  .service-note[hidden] { display: none !important; }
+  .service.is-blocked { cursor: not-allowed; }
 
   .service-arrow {
     flex: none;
@@ -487,7 +494,7 @@
             </span>
             <span class="sr-only" data-i18n="opensNewTab">Откроется в новой вкладке</span>
           </a>
-          <a class="service" href="https://keymemo.starkuz.ru/" target="_blank" rel="noopener noreferrer">
+          <a class="service" id="keymemoLink" data-service="keymemo" href="https://keymemo.starkuz.ru/" target="_blank" rel="noopener noreferrer">
             <span class="service-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="2.5" y="6" width="19" height="12" rx="2.5"/>
@@ -498,6 +505,7 @@
               <span class="service-name">keymemo</span>
               <span class="service-desc" data-i18n="keymemoDesc">Клавиатурный тренажёр: печать текста, скорость и точность</span>
               <span class="service-url">keymemo.starkuz.ru</span>
+              <span class="service-note" id="keymemoNote" data-i18n="keymemoDesktopOnly" role="status" aria-live="polite" hidden>Доступно только на PC и Mac</span>
             </span>
             <span class="service-arrow" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -531,7 +539,8 @@
       traderDesc: "Графики валютных пар в реальном времени и технический анализ",
       skdictDesc: "Словари StarDict: поиск и перевод по выбранным словарям",
       translatorDesc: "Перевод текста на русский язык: от фразы до целой статьи",
-      keymemoDesc: "Клавиатурный тренажёр: печать текста, скорость и точность"
+      keymemoDesc: "Клавиатурный тренажёр: печать текста, скорость и точность",
+      keymemoDesktopOnly: "Доступно только на PC и Mac"
     },
     en: {
       htmlLang: "en",
@@ -547,7 +556,8 @@
       traderDesc: "Real-time currency charts and technical analysis",
       skdictDesc: "StarDict dictionaries: search and translation across selected dictionaries",
       translatorDesc: "Text translation into Russian: from a phrase to a full article",
-      keymemoDesc: "Typing trainer: practice text, speed, and accuracy"
+      keymemoDesc: "Typing trainer: practice text, speed, and accuracy",
+      keymemoDesktopOnly: "Available on PC and Mac only"
     }
   };
 
@@ -604,8 +614,37 @@
     });
   }
 
+  // keymemo рассчитан на физическую клавиатуру: на телефонах с маленьким экраном ссылку блокируем.
+  function isPhoneLikeDevice() {
+    const coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+    const noHover = window.matchMedia && window.matchMedia("(hover: none)").matches;
+    const smallSide = Math.min(window.screen.width || 0, window.screen.height || 0);
+    const uaMobile = /Android.+Mobile|iPhone|iPod|IEMobile|Opera Mini/i.test(navigator.userAgent || "");
+    return (uaMobile || (coarse && noHover)) && smallSide > 0 && smallSide <= 932;
+  }
+
+  function setupKeymemoGuard() {
+    const link = document.getElementById("keymemoLink");
+    const note = document.getElementById("keymemoNote");
+    if (!link || !note) return;
+    const apply = () => {
+      const blocked = isPhoneLikeDevice();
+      link.classList.toggle("is-blocked", blocked);
+      link.setAttribute("aria-disabled", blocked ? "true" : "false");
+      note.hidden = !blocked;
+    };
+    apply();
+    window.addEventListener("resize", apply);
+    link.addEventListener("click", (e) => {
+      if (!isPhoneLikeDevice()) return;
+      e.preventDefault();
+      note.hidden = false;
+    });
+  }
+
   const initial = readSavedLang() || detectLang();
   applyLang(initial);
+  setupKeymemoGuard();
 
   document.querySelectorAll(".lang-switch button[data-lang]").forEach((btn) => {
     btn.addEventListener("click", () => {
