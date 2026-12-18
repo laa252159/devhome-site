@@ -102,7 +102,21 @@
             <li id="s3">Введите адрес <strong>starkuz.ru</strong> и порт <strong>7777</strong>.</li>
             <li id="s4">Если сервер просит пароль — сейчас пароля нет (открытый вход).</li>
           </ol>
-          <div class="note" style="margin-top:16px" id="note">Важно: нужен полноценный клиент Terraria (Steam/GOG/мобильная/консольная версия совместимой ревизии). Это не браузерная игра. Сервер работает на нашем хосте, мир хранится на RAID-диске.</div>
+          <div class="note" style="margin-top:16px" id="note">Важно: нужен полноценный клиент Terraria (Steam/GOG/мобильная/консольная версия совместимой ревизии). Это не браузерная игра.</div>
+        </section>
+
+        <section class="panel">
+          <h2 id="clientsTitle">Где взять клиент</h2>
+          <p id="clientsText" style="margin:0 0 14px;color:var(--muted);line-height:1.7">Официальные магазины. Для подключения к этому серверу нужна версия клиента, совместимая с <strong style="color:var(--ink)">1.4.6.2</strong>. На консолях вход по IP зависит от версии/платформы.</p>
+          <div class="actions">
+            <a class="btn ghost" href="https://store.steampowered.com/app/105600/Terraria/" target="_blank" rel="noopener noreferrer">Windows / macOS / Linux · Steam</a>
+            <a class="btn ghost" href="https://www.gog.com/game/terraria" target="_blank" rel="noopener noreferrer">Windows / macOS / Linux · GOG</a>
+            <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.and.games505.TerrariaPaid" target="_blank" rel="noopener noreferrer">Android · Google Play</a>
+            <a class="btn ghost" href="https://apps.apple.com/app/terraria/id640364616" target="_blank" rel="noopener noreferrer">iPhone / iPad · App Store</a>
+            <a class="btn ghost" href="https://www.xbox.com/games/store/terraria/BTNPS60N3114" target="_blank" rel="noopener noreferrer">Xbox · Microsoft Store</a>
+            <a class="btn ghost" href="https://store.playstation.com/concept/201841" target="_blank" rel="noopener noreferrer">PlayStation · PS Store</a>
+            <a class="btn ghost" href="https://www.nintendo.com/us/store/products/terraria-switch/" target="_blank" rel="noopener noreferrer">Nintendo Switch · eShop</a>
+          </div>
         </section>
 
         <div class="actions">
@@ -126,7 +140,8 @@
       s2:"В меню выберите <strong>Мультиплеер</strong> → <strong>Присоединиться по IP</strong> → выберите персонажа.",
       s3:"Введите адрес <strong>starkuz.ru</strong> и порт <strong>7777</strong>.",
       s4:"Если сервер просит пароль — сейчас пароля нет (открытый вход).",
-      note:"Важно: нужен полноценный клиент Terraria (Steam/GOG/мобильная/консольная версия совместимой ревизии). Это не браузерная игра. Сервер работает на нашем хосте, мир хранится на RAID-диске.",
+      note:"Важно: нужен полноценный клиент Terraria (Steam/GOG/мобильная/консольная версия совместимой ревизии). Это не браузерная игра.",
+      clientsTitle:"Где взять клиент", clientsText:'Официальные магазины. Для подключения к этому серверу нужна версия клиента, совместимая с <strong style="color:var(--ink)">1.4.6.2</strong>. На консолях вход по IP зависит от версии/платформы.',
       official:"Официальный сайт Terraria", footer:'Краткое описание по материалам <a href="https://ru.wikipedia.org/wiki/Terraria" target="_blank" rel="noopener noreferrer">Википедии</a>. Terraria © Re-Logic.' },
     en: { htmlLang:"en", title:"Terraria — STARKUZ", desc:"Terraria: what it is and how to join our starkuz.ru server.",
       heroAlt:"Terraria", back:"← Back to home", lead:"A 2D sandbox about exploration, building, and combat. Dig, build a home, find treasures, and fight bosses — solo or with friends.",
@@ -137,7 +152,8 @@
       s2:"In the menu choose <strong>Multiplayer</strong> → <strong>Join via IP</strong> → pick a character.",
       s3:"Enter address <strong>starkuz.ru</strong> and port <strong>7777</strong>.",
       s4:"If the server asks for a password — there is no password right now (open access).",
-      note:"Important: you need a full Terraria client (Steam/GOG/mobile/console on a compatible revision). This is not a browser game. The server runs on our host; the world is stored on a RAID disk.",
+      note:"Important: you need a full Terraria client (Steam/GOG/mobile/console on a compatible revision). This is not a browser game.",
+      clientsTitle:"Get the game", clientsText:'Official stores. To join this server, use a client version compatible with <strong style="color:var(--ink)">1.4.6.2</strong>. On consoles, joining by IP depends on version/platform.',
       official:"Official Terraria website", footer:'Short description based on <a href="https://en.wikipedia.org/wiki/Terraria" target="_blank" rel="noopener noreferrer">Wikipedia</a>. Terraria © Re-Logic.' }
   };
   function detectLang(){ const langs = Array.isArray(navigator.languages)?navigator.languages:[navigator.language||""]; for (const l of langs){ if(String(l).toLowerCase().startsWith("ru")) return "ru"; } return "en"; }
@@ -155,7 +171,7 @@
     setText("featuresTitle", t.featuresTitle); setText("f1", t.f1); setText("f2", t.f2); setText("f3", t.f3); setText("f4", t.f4);
     setText("connectTitle", t.connectTitle); setText("kAddr", t.kAddr); setText("kPort", t.kPort); setText("kVer", t.kVer); setText("verNote", t.verNote); setText("kWorld", t.kWorld); setText("worldNote", t.worldNote);
     setText("s1", t.s1, true); setText("s2", t.s2, true); setText("s3", t.s3, true); setText("s4", t.s4, true);
-    setText("note", t.note); setText("official", t.official); setText("footer", t.footer, true);
+    setText("note", t.note); setText("clientsTitle", t.clientsTitle); setText("clientsText", t.clientsText, true); setText("official", t.official); setText("footer", t.footer, true);
     document.querySelectorAll(".lang button[data-lang]").forEach((btn)=>{ const active=btn.getAttribute("data-lang")===lang; btn.classList.toggle("active", active); btn.setAttribute("aria-pressed", String(active)); });
   }
   const initial = readSaved() || detectLang();
