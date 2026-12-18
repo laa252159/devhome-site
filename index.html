@@ -222,6 +222,25 @@
     background: rgba(167, 139, 250, .08);
   }
 
+  .service-groups { display: grid; gap: 22px; }
+  .service-group { display: grid; gap: 12px; }
+  .group-title {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: #d8ccff;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .group-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(167, 139, 250, .35), rgba(167, 139, 250, 0));
+  }
   .service-grid {
     display: grid;
     gap: clamp(12px, 2vw, 16px);
@@ -384,178 +403,195 @@
           <h2 id="services-title">Сервисы</h2>
           <span class="services-hint" id="servicesHint">публичный доступ</span>
         </div>
-        <div class="service-grid">
-          <a class="service" href="https://piper.starkuz.ru/" target="_blank" rel="noopener noreferrer">
-            <span class="service-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 10v4h3l4 3V7l-4 3H4z"/>
-                <path d="M15 9.5a3.5 3.5 0 0 1 0 5"/>
-                <path d="M17.5 7a7 7 0 0 1 0 10"/>
-              </svg>
-            </span>
-            <span class="service-body">
-              <span class="service-name">Piper TTS</span>
-              <span class="service-desc" data-i18n="piperDesc">Синтез речи на русском и английском</span>
-              <span class="service-url">piper.starkuz.ru</span>
-            </span>
-            <span class="service-arrow" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M7 17 17 7"/>
-                <path d="M9 7h8v8"/>
-              </svg>
-            </span>
-            <span class="sr-only" data-i18n="opensNewTab">Откроется в новой вкладке</span>
-          </a>
-          <a class="service" href="https://kokoro.starkuz.ru/" target="_blank" rel="noopener noreferrer">
-            <span class="service-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 12h2l1.8-4.5L9.5 16l2-8 2.2 4H21"/>
-              </svg>
-            </span>
-            <span class="service-body">
-              <span class="service-name">Kokoro TTS <span class="service-badge">EN only</span></span>
-              <span class="service-desc" data-i18n="kokoroDesc">Синтез речи на английском (США и Великобритания)</span>
-              <span class="service-url">kokoro.starkuz.ru</span>
-            </span>
-            <span class="service-arrow" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M7 17 17 7"/>
-                <path d="M9 7h8v8"/>
-              </svg>
-            </span>
-            <span class="sr-only" data-i18n="opensNewTab">Откроется в новой вкладке</span>
-          </a>
-          <a class="service" href="https://techtrader.starkuz.ru/" target="_blank" rel="noopener noreferrer">
-            <span class="service-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M6 10v2M6 16v1.5"/>
-                <path d="M4.4 12h3.2v4H4.4z"/>
-                <path d="M12 7.5v2M12 14.5v2"/>
-                <path d="M10.4 9.5h3.2v5h-3.2z"/>
-                <path d="M18 4v2.5M18 12.5v2"/>
-                <path d="M16.4 6.5h3.2v6h-3.2z"/>
-              </svg>
-            </span>
-            <span class="service-body">
-              <span class="service-name">TechTrader</span>
-              <span class="service-desc" data-i18n="traderDesc">Графики валютных пар в реальном времени и технический анализ</span>
-              <span class="service-url">techtrader.starkuz.ru</span>
-            </span>
-            <span class="service-arrow" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M7 17 17 7"/>
-                <path d="M9 7h8v8"/>
-              </svg>
-            </span>
-            <span class="sr-only" data-i18n="opensNewTab">Откроется в новой вкладке</span>
-          </a>
-          <a class="service" href="https://skdict.starkuz.ru/" target="_blank" rel="noopener noreferrer">
-            <span class="service-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-                <path d="M8 7h8M8 10.5h6"/>
-              </svg>
-            </span>
-            <span class="service-body">
-              <span class="service-name">skdict</span>
-              <span class="service-desc" data-i18n="skdictDesc">Словари StarDict: поиск и перевод по выбранным словарям</span>
-              <span class="service-url">skdict.starkuz.ru</span>
-            </span>
-            <span class="service-arrow" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M7 17 17 7"/>
-                <path d="M9 7h8v8"/>
-              </svg>
-            </span>
-            <span class="sr-only" data-i18n="opensNewTab">Откроется в новой вкладке</span>
-          </a>
-          <a class="service" href="https://translator.starkuz.ru/" target="_blank" rel="noopener noreferrer">
-            <span class="service-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m5 8 6 6"/>
-                <path d="m4 14 6-6 2-3"/>
-                <path d="M2 5h12"/>
-                <path d="M7 2h1"/>
-                <path d="m22 22-5-10-5 10"/>
-                <path d="M14 18h6"/>
-              </svg>
-            </span>
-            <span class="service-body">
-              <span class="service-name">translator</span>
-              <span class="service-desc" data-i18n="translatorDesc">Перевод текста на русский язык: от фразы до целой статьи</span>
-              <span class="service-url">translator.starkuz.ru</span>
-            </span>
-            <span class="service-arrow" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M7 17 17 7"/>
-                <path d="M9 7h8v8"/>
-              </svg>
-            </span>
-            <span class="sr-only" data-i18n="opensNewTab">Откроется в новой вкладке</span>
-          </a>
-          <a class="service" id="keymemoLink" data-service="keymemo" href="https://keymemo.starkuz.ru/" target="_blank" rel="noopener noreferrer">
-            <span class="service-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2.5" y="6" width="19" height="12" rx="2.5"/>
-                <path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/>
-              </svg>
-            </span>
-            <span class="service-body">
-              <span class="service-name">keymemo</span>
-              <span class="service-desc" data-i18n="keymemoDesc">Клавиатурный тренажёр: печать текста, скорость и точность</span>
-              <span class="service-url">keymemo.starkuz.ru</span>
-              <span class="service-note" id="keymemoNote" data-i18n="keymemoDesktopOnly" role="status" aria-live="polite" hidden>Доступно только на PC и Mac</span>
-            </span>
-            <span class="service-arrow" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M7 17 17 7"/>
-                <path d="M9 7h8v8"/>
-              </svg>
-            </span>
-            <span class="sr-only" data-i18n="opensNewTab">Откроется в новой вкладке</span>
-          </a>
-          <a class="service" href="/terraria.html">
-            <span class="service-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14.5 4.5 19.5 9.5 17 12 12 7z"/>
-                <path d="m12 7-7.5 7.5a1.8 1.8 0 1 0 2.5 2.5L14.5 9.5"/>
-                <path d="m9.5 14.5 2 2"/>
-                <path d="m6 16 2 2"/>
-              </svg>
-            </span>
-            <span class="service-body">
-              <span class="service-name">Terraria</span>
-              <span class="service-desc" data-i18n="terrariaDesc">Страница об игре и наш сервер для совместной игры</span>
-              <span class="service-url">starkuz.ru/terraria.html</span>
-            </span>
-            <span class="service-arrow" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M7 17 17 7"/>
-                <path d="M9 7h8v8"/>
-              </svg>
-            </span>
-          </a>
-          <a class="service" href="/cs16.html">
-            <span class="service-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="7"/>
-                <circle cx="12" cy="12" r="2"/>
-                <path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
-              </svg>
-            </span>
-            <span class="service-body">
-              <span class="service-name">Counter-Strike 1.6</span>
-              <span class="service-desc" data-i18n="cs16Desc">Классический CS 1.6: наш сервер и карта fy_pool_day</span>
-              <span class="service-url">starkuz.ru/cs16.html</span>
-            </span>
-            <span class="service-arrow" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M7 17 17 7"/>
-                <path d="M9 7h8v8"/>
-              </svg>
-            </span>
-          </a>
+        <div class="service-groups">
+          <div class="service-group">
+            <h3 class="group-title" data-i18n="groupTools">Инструменты</h3>
+            <div class="service-grid">
+              <a class="service" href="https://piper.starkuz.ru/" target="_blank" rel="noopener noreferrer">
+                <span class="service-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 10v4h3l4 3V7l-4 3H4z"/>
+                    <path d="M15 9.5a3.5 3.5 0 0 1 0 5"/>
+                    <path d="M17.5 7a7 7 0 0 1 0 10"/>
+                  </svg>
+                </span>
+                <span class="service-body">
+                  <span class="service-name">Piper TTS</span>
+                  <span class="service-desc" data-i18n="piperDesc">Синтез речи на русском и английском</span>
+                  <span class="service-url">piper.starkuz.ru</span>
+                </span>
+                <span class="service-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 17 17 7"/>
+                    <path d="M9 7h8v8"/>
+                  </svg>
+                </span>
+                <span class="sr-only" data-i18n="opensNewTab">Откроется в новой вкладке</span>
+              </a>
+              <a class="service" href="https://kokoro.starkuz.ru/" target="_blank" rel="noopener noreferrer">
+                <span class="service-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 12h2l1.8-4.5L9.5 16l2-8 2.2 4H21"/>
+                  </svg>
+                </span>
+                <span class="service-body">
+                  <span class="service-name">Kokoro TTS <span class="service-badge">EN only</span></span>
+                  <span class="service-desc" data-i18n="kokoroDesc">Синтез речи на английском (США и Великобритания)</span>
+                  <span class="service-url">kokoro.starkuz.ru</span>
+                </span>
+                <span class="service-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 17 17 7"/>
+                    <path d="M9 7h8v8"/>
+                  </svg>
+                </span>
+                <span class="sr-only" data-i18n="opensNewTab">Откроется в новой вкладке</span>
+              </a>
+              <a class="service" href="https://techtrader.starkuz.ru/" target="_blank" rel="noopener noreferrer">
+                <span class="service-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 10v2M6 16v1.5"/>
+                    <path d="M4.4 12h3.2v4H4.4z"/>
+                    <path d="M12 7.5v2M12 14.5v2"/>
+                    <path d="M10.4 9.5h3.2v5h-3.2z"/>
+                    <path d="M18 4v2.5M18 12.5v2"/>
+                    <path d="M16.4 6.5h3.2v6h-3.2z"/>
+                  </svg>
+                </span>
+                <span class="service-body">
+                  <span class="service-name">TechTrader</span>
+                  <span class="service-desc" data-i18n="traderDesc">Графики валютных пар в реальном времени и технический анализ</span>
+                  <span class="service-url">techtrader.starkuz.ru</span>
+                </span>
+                <span class="service-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 17 17 7"/>
+                    <path d="M9 7h8v8"/>
+                  </svg>
+                </span>
+                <span class="sr-only" data-i18n="opensNewTab">Откроется в новой вкладке</span>
+              </a>
+              <a class="service" href="https://translator.starkuz.ru/" target="_blank" rel="noopener noreferrer">
+                <span class="service-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m5 8 6 6"/>
+                    <path d="m4 14 6-6 2-3"/>
+                    <path d="M2 5h12"/>
+                    <path d="M7 2h1"/>
+                    <path d="m22 22-5-10-5 10"/>
+                    <path d="M14 18h6"/>
+                  </svg>
+                </span>
+                <span class="service-body">
+                  <span class="service-name">translator</span>
+                  <span class="service-desc" data-i18n="translatorDesc">Перевод текста на русский язык: от фразы до целой статьи</span>
+                  <span class="service-url">translator.starkuz.ru</span>
+                </span>
+                <span class="service-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 17 17 7"/>
+                    <path d="M9 7h8v8"/>
+                  </svg>
+                </span>
+                <span class="sr-only" data-i18n="opensNewTab">Откроется в новой вкладке</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="service-group">
+            <h3 class="group-title" data-i18n="groupLearning">Обучение</h3>
+            <div class="service-grid">
+              <a class="service" href="https://skdict.starkuz.ru/" target="_blank" rel="noopener noreferrer">
+                <span class="service-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                    <path d="M8 7h8M8 10.5h6"/>
+                  </svg>
+                </span>
+                <span class="service-body">
+                  <span class="service-name">skdict</span>
+                  <span class="service-desc" data-i18n="skdictDesc">Словари StarDict: поиск и перевод по выбранным словарям</span>
+                  <span class="service-url">skdict.starkuz.ru</span>
+                </span>
+                <span class="service-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 17 17 7"/>
+                    <path d="M9 7h8v8"/>
+                  </svg>
+                </span>
+                <span class="sr-only" data-i18n="opensNewTab">Откроется в новой вкладке</span>
+              </a>
+              <a class="service" id="keymemoLink" data-service="keymemo" href="https://keymemo.starkuz.ru/" target="_blank" rel="noopener noreferrer">
+                <span class="service-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2.5" y="6" width="19" height="12" rx="2.5"/>
+                    <path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/>
+                  </svg>
+                </span>
+                <span class="service-body">
+                  <span class="service-name">keymemo</span>
+                  <span class="service-desc" data-i18n="keymemoDesc">Клавиатурный тренажёр: печать текста, скорость и точность</span>
+                  <span class="service-url">keymemo.starkuz.ru</span>
+                  <span class="service-note" id="keymemoNote" data-i18n="keymemoDesktopOnly" role="status" aria-live="polite" hidden>Доступно только на PC и Mac</span>
+                </span>
+                <span class="service-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 17 17 7"/>
+                    <path d="M9 7h8v8"/>
+                  </svg>
+                </span>
+                <span class="sr-only" data-i18n="opensNewTab">Откроется в новой вкладке</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="service-group">
+            <h3 class="group-title" data-i18n="groupGames">Игры</h3>
+            <div class="service-grid">
+              <a class="service" href="/terraria.html">
+                <span class="service-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14.5 4.5 19.5 9.5 17 12 12 7z"/>
+                    <path d="m12 7-7.5 7.5a1.8 1.8 0 1 0 2.5 2.5L14.5 9.5"/>
+                    <path d="m9.5 14.5 2 2"/>
+                    <path d="m6 16 2 2"/>
+                  </svg>
+                </span>
+                <span class="service-body">
+                  <span class="service-name">Terraria</span>
+                  <span class="service-desc" data-i18n="terrariaDesc">Страница об игре и наш сервер для совместной игры</span>
+                  <span class="service-url">starkuz.ru/terraria.html</span>
+                </span>
+                <span class="service-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 17 17 7"/>
+                    <path d="M9 7h8v8"/>
+                  </svg>
+                </span>
+              </a>
+              <a class="service" href="/cs16.html">
+                <span class="service-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="7"/>
+                    <circle cx="12" cy="12" r="2"/>
+                    <path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+                  </svg>
+                </span>
+                <span class="service-body">
+                  <span class="service-name">Counter-Strike 1.6</span>
+                  <span class="service-desc" data-i18n="cs16Desc">Классический CS 1.6: наш сервер и карта fy_pool_day</span>
+                  <span class="service-url">starkuz.ru/cs16.html</span>
+                </span>
+                <span class="service-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 17 17 7"/>
+                    <path d="M9 7h8v8"/>
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </div>
         </div>
       </section>
     </div>
@@ -574,6 +610,9 @@
       kicker: "Добро пожаловать в",
       servicesTitle: "Сервисы",
       servicesHint: "публичный доступ",
+      groupTools: "Инструменты",
+      groupLearning: "Обучение",
+      groupGames: "Игры",
       opensNewTab: "Откроется в новой вкладке",
       piperDesc: "Синтез речи на русском и английском",
       kokoroDesc: "Синтез речи на английском (США и Великобритания)",
@@ -592,6 +631,9 @@
       kicker: "Welcome to",
       servicesTitle: "Services",
       servicesHint: "public access",
+      groupTools: "Tools",
+      groupLearning: "Learning",
+      groupGames: "Games",
       opensNewTab: "Opens in a new tab",
       piperDesc: "Speech synthesis in Russian and English",
       kokoroDesc: "English speech synthesis (US and UK)",
