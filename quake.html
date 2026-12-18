@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a1a">
+<meta name="description" content="QuakeJS — браузерная версия Quake III Arena на сервере STARKUZ. Играй прямо в браузере.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a1a'/%3E%3Cpath d='M14 34c10-16 26-20 36-12l-6 4 10 2-2-10-4 6C36 14 20 20 12 32z' fill='%23a78bfa' opacity='.9'/%3E%3Ccircle cx='20' cy='30' r='2' fill='%2367e8f9'/%3E%3Cpath d='M8 40h2l2-4 3 8 3-10 3 6h6' stroke='%2367e8f9' stroke-width='2' fill='none' stroke-linecap='round' opacity='.7'/%3E%3C/svg%3E">
+<title>QuakeJS — STARKUZ</title>
+<style>
+  :root { color-scheme: dark; --ink:#eef0ff; --muted:rgba(199,205,247,.78); --accent:#a78bfa; --stroke:rgba(167,139,250,.18); }
+  * { box-sizing: border-box; }
+  html, body { margin:0; min-height:100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    color: var(--ink); min-height:100vh; padding: max(18px,4vw,44px);
+    background: radial-gradient(1100px 680px at 50% -12%, rgba(139,92,246,.22), transparent 62%),
+      radial-gradient(900px 620px at 8% 112%, rgba(56,189,248,.14), transparent 60%),
+      linear-gradient(160deg, #0a0a1a 0%, #0e1030 48%, #060614 100%);
+  }
+  .wrap { width:min(980px,100%); margin:0 auto; }
+  .card { border-radius:28px; overflow:hidden; background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.022)); border:1px solid rgba(190,180,255,.17); box-shadow:0 34px 90px rgba(0,0,0,.6); }
+  .hero { position:relative; min-height:280px; background:#111; overflow:hidden; }
+  .hero::before { content:""; position:absolute; inset:0; background: radial-gradient(800px 320px at 70% 18%, rgba(239,68,68,.30), transparent 55%), radial-gradient(600px 300px at 20% 80%, rgba(56,189,248,.22), transparent 60%), repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 2px, transparent 2px 5px), linear-gradient(135deg, #14071a, #0d1230 55%, #090916); }
+  .hero::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(10,10,26,.02),rgba(10,10,26,.42) 58%,rgba(10,10,26,.96)); }
+  .hero-inner { position:absolute; left:0; right:0; bottom:0; padding:28px clamp(20px,4vw,42px); z-index:2; }
+  .kicker { font-size:12px; letter-spacing:.35em; text-transform:uppercase; color:#fca5a5; font-weight:700; margin-bottom:10px; }
+  h1 { margin:0; font-size:clamp(36px,6vw,64px); letter-spacing:-.02em; }
+  .lead { margin:12px 0 0; max-width:760px; color:var(--muted); font-size:clamp(15px,2.1vw,18px); line-height:1.65; }
+  .content { padding: clamp(22px,4vw,42px); display:grid; gap:24px; }
+  .grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); }
+  .panel { padding:20px; border-radius:18px; border:1px solid var(--stroke); background:rgba(255,255,255,.03); }
+  .panel h2 { margin:0 0 10px; font-size:13px; letter-spacing:.2em; text-transform:uppercase; color:#cfc3ff; }
+  .panel p, .panel li { color:var(--muted); line-height:1.7; font-size:15px; }
+  .panel ul { margin:0; padding-left:18px; display:grid; gap:8px; }
+  .kv { padding:16px 18px; border-radius:14px; background:rgba(167,139,250,.08); border:1px solid rgba(167,139,250,.16); }
+  .k { font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:#c4b5fd; margin-bottom:6px; font-weight:700; }
+  .v { font-size:20px; font-weight:700; word-break:break-word; }
+  .v small { font-size:14px; color:var(--muted); font-weight:500; }
+  .note { padding:14px 16px; border-radius:12px; background:rgba(103,232,249,.06); border:1px solid rgba(103,232,249,.14); color:#cfeef8; line-height:1.7; font-size:14px; }
+  .actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .btn { display:inline-flex; align-items:center; gap:8px; padding:12px 16px; border-radius:12px; text-decoration:none; font-weight:700; font-size:14px; }
+  .btn.primary { color:#0a0a1a; background:#c4b5fd; }
+  .btn.ghost { color:var(--ink); border:1px solid var(--stroke); background:rgba(255,255,255,.03); }
+  .footer { color:rgba(199,205,247,.55); font-size:13px; line-height:1.7; }
+  .footer a { color:#c4b5fd; }
+  .topbar { position:absolute; top:14px; left:14px; right:14px; z-index:3; display:flex; justify-content:space-between; gap:12px; }
+  .lang { display:inline-flex; gap:6px; padding:5px; border-radius:12px; background:rgba(10,10,26,.28); border:1px solid rgba(167,139,250,.12); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); }
+  .lang button { border:1px solid transparent; background:transparent; color:#c7cdf7; font:700 11px/1 inherit; letter-spacing:.08em; padding:8px 10px; border-radius:8px; cursor:pointer; }
+  .lang button.active { color:#eef0ff; border-color:rgba(167,139,250,.22); background:rgba(167,139,250,.10); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <main class="card">
+      <div class="hero">
+        <div class="topbar">
+          <a class="btn ghost" href="/" id="backLink">← На главную</a>
+          <div class="lang" aria-label="Language">
+            <button type="button" data-lang="ru">RU</button>
+            <button type="button" data-lang="en">EN</button>
+          </div>
+        </div>
+        <div class="hero-inner">
+          <div class="kicker">STARKUZ GAME SERVER</div>
+          <h1>QuakeJS</h1>
+          <p class="lead" id="lead">Quake III Arena прямо в браузере: бегай, стреляй и сражайся с ботами или другими игроками. Ничего скачивать не нужно — достаточно открыть страницу и нажать «Играть».</p>
+        </div>
+      </div>
+      <div class="content">
+        <div class="actions">
+          <a class="btn primary" id="playBtn" href="https://quake.starkuz.ru/" target="_blank" rel="noopener noreferrer">Играть</a>
+          <a class="btn ghost" href="/" id="backLink2">На главную</a>
+        </div>
+
+        <div class="grid">
+          <section class="panel">
+            <h2 id="aboutTitle">Что это</h2>
+            <p id="aboutText">QuakeJS — браузерная версия классического шутера Quake III Arena. Игра работает на нашем сервере, а в браузере загружается только клиент, поэтому старт занимает меньше времени, чем установка игры на ПК.</p>
+          </section>
+          <section class="panel">
+            <h2 id="featuresTitle">Как играть</h2>
+            <ul>
+              <li id="f1">Нажмите кнопку «Играть» — откроется страница сервера.</li>
+              <li id="f2">Введите имя игрока в поле <strong style="color:var(--ink)">Play as</strong>.</li>
+              <li id="f3">Нажмите <strong style="color:var(--ink)">Join the game</strong> — игра начнётся в этой вкладке.</li>
+              <li id="f4">Управление: WASD — движение, мышь — прицел, стрельба — ЛКМ.</li>
+            </ul>
+          </section>
+        </div>
+
+        <section class="panel">
+          <h2 id="connectTitle">Подключение</h2>
+          <div class="grid">
+            <div class="kv"><div class="k" id="kTitle">Тип</div><div class="v">Браузер <small id="kTypeNote">без установки</small></div></div>
+            <div class="kv"><div class="k" id="kAddr">Ссылка</div><div class="v">quake.starkuz.ru</div></div>
+            <div class="kv"><div class="k" id="kWorld">Режим</div><div class="v" id="modeVal">Free for all / боты</div></div>
+            <div class="kv"><div class="k" id="kNet">Сеть</div><div class="v">WebSocket <small id="kNetNote">через HTTPS</small></div></div>
+          </div>
+          <div class="note" style="margin-top:16px" id="note">Первый запуск может загрузить файлы игры в браузер (несколько десятков мегабайт). Это нормально: следующий раз откроется быстрее.</div>
+        </section>
+
+        <div class="footer" id="footer">QuakeJS — проект с открытым исходным кодом, запущенный на нашем сервере. Оригинальная игра Quake III Arena © id Software.</div>
+      </div>
+    </main>
+  </div>
+<script>
+(() => {
+  "use strict";
+  const I18N = {
+    ru: { htmlLang:"ru", title:"QuakeJS — STARKUZ", desc:"QuakeJS — браузерная версия Quake III Arena на сервере STARKUZ. Играй прямо в браузере.",
+      back:"← На главную", back2:"На главную", play:"Играть", lead:"Quake III Arena прямо в браузере: бегай, стреляй и сражайся с ботами или другими игроками. Ничего скачивать не нужно — достаточно открыть страницу и нажать «Играть».",
+      aboutTitle:"Что это", aboutText:"QuakeJS — браузерная версия классического шутера Quake III Arena. Игра работает на нашем сервере, а в браузере загружается только клиент, поэтому старт занимает меньше времени, чем установка игры на ПК.",
+      featuresTitle:"Как играть", f1:"Нажмите кнопку «Играть» — откроется страница сервера.", f2:'Введите имя игрока в поле <strong style="color:var(--ink)">Play as</strong>.', f3:'Нажмите <strong style="color:var(--ink)">Join the game</strong> — игра начнётся в этой вкладке.', f4:"Управление: WASD — движение, мышь — прицел, стрельба — ЛКМ.",
+      connectTitle:"Подключение", kTitle:"Тип", kTypeNote:"без установки", kAddr:"Ссылка", kWorld:"Режим", modeVal:"Free for all / боты", kNet:"Сеть", kNetNote:"через HTTPS",
+      note:"Первый запуск может загрузить файлы игры в браузер (несколько десятков мегабайт). Это нормально: следующий раз откроется быстрее.",
+      footer:"QuakeJS — проект с открытым исходным кодом, запущенный на нашем сервере. Оригинальная игра Quake III Arena © id Software." },
+    en: { htmlLang:"en", title:"QuakeJS — STARKUZ", desc:"QuakeJS — browser version of Quake III Arena on the STARKUZ server. Play right in your browser.",
+      back:"← Back to home", back2:"Back to home", play:"Play", lead:"Quake III Arena right in your browser: run, shoot, and fight bots or other players. Nothing to download — just open the page and press Play.",
+      aboutTitle:"What it is", aboutText:"QuakeJS is a browser port of the classic shooter Quake III Arena. The game runs on our server, and only the client loads in your browser, so it starts faster than installing the game on a PC.",
+      featuresTitle:"How to play", f1:"Press Play — the server page opens.", f2:'Enter your name in the <strong style="color:var(--ink)">Play as</strong> field.', f3:'Click <strong style="color:var(--ink)">Join the game</strong> — the game starts in this tab.', f4:"Controls: WASD to move, mouse to aim, left click to shoot.",
+      connectTitle:"Connection", kTitle:"Type", kTypeNote:"no install", kAddr:"Link", kWorld:"Mode", modeVal:"Free for all / bots", kNet:"Network", kNetNote:"over HTTPS",
+      note:"The first launch may download game files into your browser (several dozen megabytes). That's normal: next time it opens faster.",
+      footer:"QuakeJS is an open-source project running on our server. Original Quake III Arena © id Software." }
+  };
+  function detectLang(){ const langs = Array.isArray(navigator.languages)?navigator.languages:[navigator.language||""]; for (const l of langs){ if(String(l).toLowerCase().startsWith("ru")) return "ru"; } return "en"; }
+  function readSaved(){ try{ const v=localStorage.getItem("starkuz.lang"); return (v==="ru"||v==="en")?v:""; }catch(e){ return ""; } }
+  function save(v){ try{ localStorage.setItem("starkuz.lang", v); }catch(e){} }
+  function setText(id, html, asHtml){ const el=document.getElementById(id); if(!el) return; if(asHtml) el.innerHTML=html; else el.textContent=html; }
+  function apply(lang){
+    const t = I18N[lang] || I18N.en;
+    document.documentElement.lang = t.htmlLang;
+    document.title = t.title;
+    const meta=document.querySelector('meta[name="description"]'); if(meta) meta.setAttribute("content", t.desc);
+    setText("backLink", t.back); setText("backLink2", t.back2); setText("playBtn", t.play); setText("lead", t.lead);
+    setText("aboutTitle", t.aboutTitle); setText("aboutText", t.aboutText);
+    setText("featuresTitle", t.featuresTitle); setText("f1", t.f1); setText("f2", t.f2, true); setText("f3", t.f3, true); setText("f4", t.f4);
+    setText("connectTitle", t.connectTitle); setText("kTitle", t.kTitle); setText("kTypeNote", t.kTypeNote); setText("kAddr", t.kAddr); setText("kWorld", t.kWorld); setText("modeVal", t.modeVal); setText("kNet", t.kNet); setText("kNetNote", t.kNetNote);
+    setText("note", t.note); setText("footer", t.footer);
+    document.querySelectorAll(".lang button[data-lang]").forEach((btn)=>{ const active=btn.getAttribute("data-lang")===lang; btn.classList.toggle("active", active); btn.setAttribute("aria-pressed", String(active)); });
+  }
+  const initial = readSaved() || detectLang();
+  apply(initial);
+  document.querySelectorAll(".lang button[data-lang]").forEach((btn)=>{ btn.addEventListener("click", ()=>{ const lang = btn.getAttribute("data-lang")==="ru"?"ru":"en"; save(lang); apply(lang); }); });
+})();
+</script>
+</body>
+</html>

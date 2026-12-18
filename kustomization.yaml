@@ -11,6 +11,7 @@ configMapGenerator:
       - terraria.jpg
       - cs16.html
       - cs16.jpg
+      - quake.html
       - matrix-server=well-known-server.json
       - matrix-client=well-known-client.json
     options:
