@@ -9,6 +9,8 @@ configMapGenerator:
       - orca-forge.jpg
       - terraria.html
       - terraria.jpg
+      - cs16.html
+      - cs16.jpg
       - matrix-server=well-known-server.json
       - matrix-client=well-known-client.json
     options:
