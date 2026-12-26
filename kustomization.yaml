@@ -7,8 +7,6 @@ configMapGenerator:
     files:
       - index.html
       - orca-forge.jpg
-      - terraria.html
-      - terraria.jpg
       - cs16.html
       - cs16.jpg
       - quake.html

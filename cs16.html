@@ -105,6 +105,24 @@
           <div class="note" style="margin-top:16px" id="note">Нужна установленная игра Counter-Strike 1.6. Это не браузерная версия.</div>
         </section>
 
+
+        <section class="panel" id="liveCard">
+          <h2 id="liveTitle">Сейчас на сервере</h2>
+          <p id="liveMeta" style="margin:0 0 12px;color:var(--muted)">Загрузка статуса…</p>
+          <div style="overflow:auto">
+            <table id="playersTable" style="width:100%;border-collapse:collapse;display:none;font-size:14px">
+              <thead>
+                <tr>
+                  <th style="text-align:left;padding:8px 10px;border-bottom:1px solid var(--stroke);color:#cfc3ff;font-size:11px;letter-spacing:.14em;text-transform:uppercase">Игрок</th>
+                  <th style="text-align:right;padding:8px 10px;border-bottom:1px solid var(--stroke);color:#cfc3ff;font-size:11px;letter-spacing:.14em;text-transform:uppercase">Счёт</th>
+                  <th style="text-align:right;padding:8px 10px;border-bottom:1px solid var(--stroke);color:#cfc3ff;font-size:11px;letter-spacing:.14em;text-transform:uppercase">Время</th>
+                </tr>
+              </thead>
+              <tbody id="playersBody"></tbody>
+            </table>
+          </div>
+          <p id="noPlayers" style="margin:0;display:none;color:var(--muted)">Сейчас игроков нет — самое время зайти первым.</p>
+        </section>
         <section class="panel">
           <h2 id="clientsTitle">Где взять игру</h2>
           <p id="clientsText" style="margin:0 0 14px;color:var(--muted);line-height:1.7">Официальная версия CS 1.6 продаётся в Steam. Для игры нужен установленный клиент.</p>
@@ -136,7 +154,8 @@
       s4:"Или откройте консоль (<code>~</code>) и введите: <strong>connect starkuz.ru:27015</strong>.",
       note:"Нужна установленная игра Counter-Strike 1.6. Это не браузерная версия.",
       clientsTitle:"Где взять игру", clientsText:"Официальная версия CS 1.6 продаётся в Steam. Для игры нужен установленный клиент.",
-      official:"Counter-Strike в Steam", footer:'Краткое описание по материалам <a href="https://ru.wikipedia.org/wiki/Counter-Strike" target="_blank" rel="noopener noreferrer">Википедии</a>. Counter-Strike © Valve.' },
+      official:"Counter-Strike в Steam", footer:'Краткое описание по материалам <a href="https://ru.wikipedia.org/wiki/Counter-Strike" target="_blank" rel="noopener noreferrer">Википедии</a>. Counter-Strike © Valve.',
+      liveTitle:"Сейчас на сервере", liveLoading:"Загрузка статуса…", liveOnline:"Онлайн", liveMap:"карта", liveEmpty:"Сейчас игроков нет — самое время зайти первым.", liveErr:"Не удалось получить статус сервера.", liveNamesHidden:"На сервере есть игроки, но имена недоступны.", thPlayer:"Игрок", thScore:"Счёт", thTime:"Время" },
     en: { htmlLang:"en", title:"Counter-Strike 1.6 — STARKUZ", desc:"Counter-Strike 1.6: what it is and how to join our starkuz.ru server (map fy_pool_day).",
       heroAlt:"Counter-Strike 1.6", back:"← Back to home", lead:"A classic team shooter: counter-terrorists vs. terrorists. Fast rounds, simple rules, lots of action — perfect for a quick game with friends.",
       aboutTitle:"What it is", aboutText:"Counter-Strike 1.6 is a legendary online shooter by Valve. Two teams play in rounds: the objective depends on the map, but teamwork, aim, and tactics matter most.",
@@ -148,13 +167,57 @@
       s4:"Or open the console (<code>~</code>) and type: <strong>connect starkuz.ru:27015</strong>.",
       note:"You need Counter-Strike 1.6 installed. This is not a browser version.",
       clientsTitle:"Get the game", clientsText:"The official CS 1.6 version is sold on Steam. You need an installed client to play.",
-      official:"Counter-Strike on Steam", footer:'Short description based on <a href="https://en.wikipedia.org/wiki/Counter-Strike_(video_game)" target="_blank" rel="noopener noreferrer">Wikipedia</a>. Counter-Strike © Valve.' }
+      official:"Counter-Strike on Steam", footer:'Short description based on <a href="https://en.wikipedia.org/wiki/Counter-Strike_(video_game)" target="_blank" rel="noopener noreferrer">Wikipedia</a>. Counter-Strike © Valve.',
+      liveTitle:"On the server now", liveLoading:"Loading status…", liveOnline:"Online", liveMap:"map", liveEmpty:"No players online — be the first to join.", liveErr:"Could not fetch server status.", liveNamesHidden:"There are players on the server, but names are unavailable.", thPlayer:"Player", thScore:"Score", thTime:"Time" }
   };
   function detectLang(){ const langs = Array.isArray(navigator.languages)?navigator.languages:[navigator.language||""]; for (const l of langs){ if(String(l).toLowerCase().startsWith("ru")) return "ru"; } return "en"; }
   function readSaved(){ try{ const v=localStorage.getItem("starkuz.lang"); return (v==="ru"||v==="en")?v:""; }catch(e){ return ""; } }
   function save(v){ try{ localStorage.setItem("starkuz.lang", v); }catch(e){} }
   function setText(id, html, asHtml){ const el=document.getElementById(id); if(!el) return; if(asHtml) el.innerHTML=html; else el.textContent=html; }
+  function fmtDur(sec) {
+    sec = Math.max(0, Math.floor(sec || 0));
+    const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+    return (h ? h + ':' + String(m).padStart(2,'0') : m) + ':' + String(s).padStart(2,'0');
+  }
+  function esc(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+  let currentLang = 'en';
+  let lastStatus = null;
+  function renderStatus() {
+    const t = I18N[currentLang] || I18N.en;
+    const meta = document.getElementById('liveMeta');
+    const table = document.getElementById('playersTable');
+    const tbody = document.getElementById('playersBody');
+    const empty = document.getElementById('noPlayers');
+    if (!meta) return;
+    if (!lastStatus) { meta.textContent = t.liveLoading; return; }
+    if (lastStatus.error) { meta.textContent = t.liveErr; table.style.display='none'; empty.style.display='none'; return; }
+    const d = lastStatus;
+    const map = d.map ? ' · ' + t.liveMap + ' <code>' + esc(d.map) + '</code>' : '';
+    meta.innerHTML = t.liveOnline + ': <strong style="color:var(--ink)">' + d.players + '</strong> / ' + d.max_players + map;
+    const list = (d.player_list || []).filter(p => p.name);
+    tbody.innerHTML = list.map(p => '<tr>'
+      + '<td style="padding:8px 10px;border-bottom:1px solid rgba(167,139,250,.12)">' + esc(p.name) + '</td>'
+      + '<td style="padding:8px 10px;border-bottom:1px solid rgba(167,139,250,.12);text-align:right;font-variant-numeric:tabular-nums">' + p.score + '</td>'
+      + '<td style="padding:8px 10px;border-bottom:1px solid rgba(167,139,250,.12);text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)">' + fmtDur(p.duration_sec) + '</td>'
+      + '</tr>').join('');
+    const showTable = list.length > 0;
+    table.style.display = showTable ? 'table' : 'none';
+    if (d.players === 0) { empty.style.display='block'; empty.textContent=t.liveEmpty; }
+    else if (!showTable) { empty.style.display='block'; empty.textContent=t.liveNamesHidden; }
+    else { empty.style.display='none'; }
+  }
+  async function loadStatus() {
+    try {
+      const r = await fetch('/api/cs16/status', {cache: 'no-store'});
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      lastStatus = await r.json();
+    } catch (e) {
+      lastStatus = {error: String(e)};
+    }
+    renderStatus();
+  }
   function apply(lang){
+    currentLang = lang;
     const t = I18N[lang] || I18N.en;
     document.documentElement.lang = t.htmlLang;
     document.title = t.title;
@@ -166,11 +229,17 @@
     setText("connectTitle", t.connectTitle); setText("kAddr", t.kAddr); setText("kMap", t.kMap); setText("kSlots", t.kSlots); setText("slotsNote", t.slotsNote); setText("kPass", t.kPass); setText("passVal", t.passVal);
     setText("s1", t.s1); setText("s2", t.s2, true); setText("s3", t.s3, true); setText("s4", t.s4, true);
     setText("note", t.note); setText("clientsTitle", t.clientsTitle); setText("clientsText", t.clientsText); setText("official", t.official); setText("footer", t.footer, true);
+    setText("liveTitle", t.liveTitle);
+    const ths = document.querySelectorAll('#playersTable thead th');
+    if (ths.length === 3) { ths[0].textContent=t.thPlayer; ths[1].textContent=t.thScore; ths[2].textContent=t.thTime; }
     document.querySelectorAll(".lang button[data-lang]").forEach((btn)=>{ const active=btn.getAttribute("data-lang")===lang; btn.classList.toggle("active", active); btn.setAttribute("aria-pressed", String(active)); });
+    renderStatus();
   }
   const initial = readSaved() || detectLang();
   apply(initial);
   document.querySelectorAll(".lang button[data-lang]").forEach((btn)=>{ btn.addEventListener("click", ()=>{ const lang = btn.getAttribute("data-lang")==="ru"?"ru":"en"; save(lang); apply(lang); }); });
+  loadStatus();
+  setInterval(loadStatus, 15000);
 })();
 </script>
 </body>
