@@ -6,6 +6,7 @@ configMapGenerator:
     namespace: test-site
     files:
       - index.html
+      - learning.html
       - orca-forge.jpg
       - cs16.html
       - cs16.jpg
