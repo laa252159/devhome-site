@@ -229,7 +229,7 @@
 
     <div class="content">
       <div class="kicker" data-i18n="kicker">STARKUZ / ОБУЧЕНИЕ</div>
-      <h1 data-i18n="title">Обучение</h1>
+      <h1 data-i18n="heading">Обучение</h1>
       <div class="line"></div>
       <p class="lead" data-i18n="lead">Словари, перевод, карточки слов и тренажёр печати — всё для работы с английским в одном разделе.</p>
 
@@ -398,8 +398,6 @@
     document.title = t.title;
     const meta = document.querySelector('meta[name="description"]');
     if (meta) meta.setAttribute("content", t.metaDescription);
-    const heading = document.querySelector("h1");
-    if (heading) heading.textContent = t.heading;
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
       if (t[key]) el.textContent = t[key];
