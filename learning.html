@@ -51,12 +51,37 @@
     box-shadow: 0 20px 60px rgba(31, 41, 55, .08), 0 2px 8px rgba(31, 41, 55, .04);
   }
 
+  .visual {
+    position: relative;
+    height: clamp(200px, 36vw, 330px);
+    overflow: hidden;
+    background: #DCE8F2;
+  }
+  .visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
+    display: block;
+  }
+  .visual::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(246, 248, 251, .02) 0%, rgba(246, 248, 251, 0) 42%, rgba(255, 255, 255, .92) 100%);
+    pointer-events: none;
+  }
+
   .topbar {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    right: 14px;
+    z-index: 2;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 18px clamp(20px, 4vw, 42px) 0;
   }
 
   .back {
@@ -219,11 +244,14 @@
 </head>
 <body>
   <main class="card">
-    <div class="topbar">
-      <a class="back" href="/" id="backLink">← <span data-i18n="back">На главную</span></a>
-      <div class="lang-switch" aria-label="Language">
-        <button type="button" data-lang="ru">RU</button>
-        <button type="button" data-lang="en">EN</button>
+    <div class="visual">
+      <img src="/learning.jpg" alt="Раздел обучения STARKUZ" id="heroImage" data-i18n-alt="heroAlt">
+      <div class="topbar">
+        <a class="back" href="/" id="backLink">← <span data-i18n="back">На главную</span></a>
+        <div class="lang-switch" aria-label="Language">
+          <button type="button" data-lang="ru">RU</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
       </div>
     </div>
 
@@ -339,6 +367,7 @@
       htmlLang: "ru",
       title: "Обучение — STARKUZ",
       metaDescription: "STARKUZ — обучение: словари skdict, переводчик, карточки слов vocabulary и клавиатурный тренажёр keymemo.",
+      heroAlt: "Иллюстрация раздела обучения STARKUZ",
       back: "На главную",
       kicker: "STARKUZ / ОБУЧЕНИЕ",
       heading: "Обучение",
@@ -356,6 +385,7 @@
       htmlLang: "en",
       title: "Learning — STARKUZ",
       metaDescription: "STARKUZ — learning: skdict dictionaries, translator, vocabulary word cards and keymemo typing trainer.",
+      heroAlt: "STARKUZ learning section illustration",
       back: "Home",
       kicker: "STARKUZ / LEARNING",
       heading: "Learning",
@@ -398,6 +428,8 @@
     document.title = t.title;
     const meta = document.querySelector('meta[name="description"]');
     if (meta) meta.setAttribute("content", t.metaDescription);
+    const hero = document.getElementById("heroImage");
+    if (hero) hero.alt = t.heroAlt;
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
       if (t[key]) el.textContent = t[key];

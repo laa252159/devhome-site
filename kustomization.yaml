@@ -7,6 +7,7 @@ configMapGenerator:
     files:
       - index.html
       - learning.html
+      - learning.jpg
       - orca-forge.jpg
       - cs16.html
       - cs16.jpg
